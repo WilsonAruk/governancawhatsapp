@@ -1,4 +1,4 @@
-/ ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR. Use ponto nos decimais: 0.3217
+// ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR. Use ponto nos decimais: 0.3217
 const CONFIG = {
   // Repositório onde os pedidos serão abertos, no formato 'usuario/repositorio'.
   // Se a página estiver no GitHub Pages deste mesmo repositório, pode deixar vazio.
@@ -6,7 +6,7 @@ const CONFIG = {
 
   titulo: 'Governança | Autorização de disparos WhatsApp',
   logoEsquerda: { arquivo: 'assets/logo-esquerda.jpg', nome: 'MapXs' },
-  logoDireita: { arquivo: 'assets/logo-direita.png', nome: 'Carrera' },
+  logoDireita: null, // para usar um segundo logo: { arquivo: 'assets/logo-direita.png', nome: 'Empresa' }
 
   // "Outros" sempre aparece no fim da lista e pede para especificar.
   areas: ['Acessórios', 'Peças', 'Pós-venda'],
