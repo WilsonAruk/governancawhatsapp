@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorização de disparos WhatsApp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#f4f4f4);--soft:light-dark(#555,#b0b0b0);--line:light-dark(#d0d0d0,#3a3a3a);--field:light-dark(#b8f5d0,#101512);--fink:light-dark(#000,#b8f5d0);--g:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:22px}h2{font-size:32px}h3{font-size:20px}p{margin:0}small,.s{font-size:14px;color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--soft);background:var(--bg)}
+textarea{resize:vertical;min-height:88px}input[type=checkbox]{width:22px;height:22px;accent-color:#000;flex:none;margin:1px 0 0}
+:root[data-theme=dark] input[type=checkbox]{accent-color:#b8f5d0}
+label{display:block;font-weight:500;font-size:15px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+label.c{display:flex;gap:10px;font-weight:400;padding:6px 0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.pri{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.st{display:grid;gap:16px;align-content:start}.in{padding:32px var(--g);max-width:calc(1240px + 2*var(--g));margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#fff;color:#000;border-bottom:1px solid var(--ink)}
+.marca{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 20px;align-items:center;padding:12px var(--g) 8px}.marca h1{text-align:center}.marca img{display:block;max-width:100%;height:auto}.marca img:last-child{justify-self:end}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:0 var(--g) 10px}nav a{padding:10px 12px;color:#000;text-decoration:none;font-weight:600;font-size:15px}nav a[aria-current]{background:#000;color:#fff}nav a:focus-visible{outline-color:#000}
+#aviso{padding:10px var(--g);background:var(--ink);color:var(--bg);font-size:15px}#aviso a{color:inherit}
+@media(max-width:700px){.marca{grid-template-columns:1fr 1fr}.marca h1{grid-row:2;grid-column:1/-1}}
+</style>
+<header><div class="marca"><img id="logo-e" width="165" alt=""><h1 id="titulo"></h1><img id="logo-d" width="167" alt=""></div><nav aria-label="Telas"><a href="#pedir">Novo pedido</a><a id="l-ped" target="_blank" rel="noopener">Pedidos no GitHub</a><a href="#regras">Regras</a></nav></header>
+<div id="aviso" role="status" hidden></div>
+<style>
+#v-pedir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.campo{background:var(--field);color:var(--fink);padding:32px var(--g) 40px}.campo .s,.campo small{color:inherit}
+.campo .stick{position:sticky;top:24px;display:grid;gap:22px}
+.big{font-size:clamp(44px,7vw,88px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.fmts{display:grid;gap:10px;margin:10px 0 12px}.fmts button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;justify-items:start;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--fink);color:var(--fink);font-weight:400}.fmts button[aria-pressed=true]{background:var(--fink);color:var(--field)}
+.fmts .v{grid-column:1/-1;font:700 clamp(32px,4.4vw,58px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em}.fmts .m{grid-column:1/-1;font-size:14px}.fmts b{font-size:16px}
+.campo dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0;border-top:1px solid;padding-top:14px}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}dt{margin:0}
+.rota{border-top:1px solid;padding-top:14px;display:grid;gap:6px}
+.bar{height:14px;border:1px solid;display:flex}.bar i{background:currentColor;height:100%}.bar i+i{opacity:.4}
+.form{padding:32px var(--g) 48px}
+@media(max-width:640px){#v-pedir{grid-template-columns:minmax(0,1fr)}.campo .stick{position:static}.campo{padding-block:24px}}
+</style>
+<main id="v-pedir">
+<section class="campo" aria-live="polite"><div class="stick">
+<div><p>Custo aproximado do disparo</p><div class="fmts" id="c-fmt" role="group" aria-label="Formato do template"></div><p id="c-dif"></p></div>
+<dl id="c-dl"></dl>
+<div class="rota"><h3 id="c-quem"></h3><p id="c-prazo"></p></div>
+<div class="rota" id="c-orc" hidden><p class="s">O saldo do orçamento do mês é conferido pelo GitHub quando o pedido é aberto.</p></div>
+</div></section>
+<form class="form st" id="f" novalidate>
+<h2 id="f-t">Novo pedido</h2>
+<label>Quantidade de contatos<input id="q-qty" inputmode="numeric" autocomplete="off"></label>
+<div class="row" id="pre"></div>
+<div class="two"><label>Tipo de mensagem<select id="q-cat"><option value="marketing">Marketing</option><option value="utilidade">Utilidade</option><option value="autenticacao">Autenticação</option></select></label>
+<label>Formato do template<select id="q-fmt"><option value="semImagem">Sem imagem</option><option value="comImagem">Com imagem</option></select></label></div>
+<div class="two"><label>Nome da campanha<input id="q-name" maxlength="90"></label><label>Data e hora do envio<input id="q-when" type="datetime-local"></label></div>
+<div class="two"><label>Área ou centro de custo<select id="q-area"></select></label><label id="w-outro" hidden>Especifique a área<input id="q-outro" maxlength="60"></label></div>
+<label>Público (qual lista ou segmento)<input id="q-base" maxlength="160"></label>
+<label>Nome do modelo (template) na Meta<input id="q-tpl" maxlength="90"></label>
+<label>Texto da mensagem<textarea id="q-msg" maxlength="1500"></textarea></label>
+<label>Resultado esperado (opcional)<input id="q-goal" maxlength="160"></label>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;padding:0">Confirme antes de enviar</legend>
+<label class="c"><input type="checkbox" id="k1">Todos os contatos autorizaram receber mensagens (LGPD)</label>
+<label class="c"><input type="checkbox" id="k2">Lista sem duplicados e sem quem pediu para sair</label>
+<label class="c"><input type="checkbox" id="k3">Modelo já aprovado pela Meta</label>
+<label class="c"><input type="checkbox" id="k4">Links, preços e validade conferidos</label></fieldset>
+<p id="f-e" role="alert" style="font-weight:600"></p>
+<div class="row"><button class="pri" id="f-ok">Abrir pedido no GitHub</button><button type="button" id="f-x">Limpar</button></div>
+</form></main>
+<style>
+.faixas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));background:var(--field);color:var(--fink)}.faixas div{padding:28px 24px;border-left:1px solid}.faixas div:first-child{border-left:0}.faixas h3{font-size:28px;margin:6px 0 10px}
+.pas{margin:0;padding:0;list-style:none;display:grid;gap:0}.pas li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}.pas b{font-size:17px}
+.reg{display:grid;gap:44px}.apr{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+#achados{display:grid;gap:6px}
+@media(max-width:560px){.pas li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-regras" hidden><div class="in reg">
+<section class="st"><h2>Quem aprova depende do valor</h2><div class="faixas" id="faixas"></div><p class="s">A faixa usa o custo máximo (100% entregue). Se o pedido passar do orçamento do mês, vai sempre para as duas aprovações. Prazos contam em horário comercial, de segunda a sexta, das 9h às 18h.</p></section>
+<section class="st"><h2>Do pedido ao disparo</h2><ol class="pas">
+<li><b>Solicitante pede</b><span>Simula o custo aqui e abre o pedido no GitHub.</span></li>
+<li><b>GitHub avisa</b><span>A automação confere os dados, recalcula o custo e marca os aprovadores.</span></li>
+<li><b>Aprovador decide</b><span>Comenta /aprovar, /ajuste motivo ou /recusar motivo no pedido.</span></li>
+<li><b>Operação dispara</b><span>Só com a etiqueta “autorizado”. Se o pedido for editado, a aprovação cai.</span></li>
+<li><b>Operação fecha a conta</b><span>Comenta /enviado com as mensagens entregues e o custo real.</span></li></ol></section>
+<section class="st"><h2>Aprovadores</h2><div class="two" id="apr"></div></section>
+<section class="st"><h2>Tarifas em uso</h2><dl id="tar" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:0"></dl><p class="s">Para mudar regras, aprovadores ou tarifas, edite o bloco CONFIG no fim do index.html e no governanca.yml.</p></section>
+</div></main>
+<script>const LOGO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4RDgRXhpZgAATU0AKgAAAAgABAE7AAIAAAAHAAAISodpAAQAAAABAAAIUpydAAEAAAAOAAAQyuocAAcAAAgMAAAAPgAAAAAc6gAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFdpbHNvbgAAAAWQAwACAAAAFAAAEKCQBAACAAAAFAAAELSSkQACAAAAAzQ0AACSkgACAAAAAzQ0AADqHAAHAAAIDAAACJQAAAAAHOoAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyMDIxOjExOjExIDE2OjQ1OjAxADIwMjE6MTE6MTEgMTY6NDU6MDEAAABXAGkAbABzAG8AbgAAAP/hCxlodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDIxLTExLTExVDE2OjQ1OjAxLjQ0NDwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5XaWxzb248L3JkZjpsaT48L3JkZjpTZXE+DQoJCQk8L2RjOmNyZWF0b3I+PC9yZGY6RGVzY3JpcHRpb24+PC9yZGY6UkRGPjwveDp4bXBtZXRhPg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8P3hwYWNrZXQgZW5kPSd3Jz8+/9sAQwAHBQUGBQQHBgUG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";</script>
+<script>
+// CONFIGURAÇÃO DA PÁGINA. Repita as mesmas regras no governanca.yml. Use ponto nos decimais: 0.3217
+const CONFIG = {
+  // Repositório onde os pedidos serão abertos, no formato 'usuario/repositorio'.
+  // Se a página estiver no GitHub Pages deste mesmo repositório, pode deixar vazio.
+  repo: 'wilsonaruk/governancawhatsapp-pedidos',
+
+  titulo: 'Governança | Autorização de disparos WhatsApp',
+  logoEsquerda: { arquivo: LOGO, nome: 'MapXs' },
+  logoDireita: null, // para usar um segundo logo: { arquivo: 'assets/logo-direita.png', nome: 'Empresa' }
+
+  // "Outros" sempre aparece no fim da lista e pede para especificar.
+  areas: ['Acessórios', 'Peças', 'Pós-venda'],
+
+  // Usuários do GitHub, sem @. Cadastre pelo menos dois em cada papel.
+  aprovadores: {
+    marketing: [],
+    financeiro: [],
+  },
+  // Quem pode abrir pedidos. Vazio = qualquer pessoa com acesso ao repositório privado.
+  solicitantes: [],
+  // Quem, além do solicitante e dos aprovadores, pode registrar o envio.
+  operacao: [],
+  // true só para testar sozinho.
+  aprovarProprioPedido: false,
+
+  limites: {
+    automatico: 1000,      // até este custo máximo (R$), libera sem aprovação. 0 desliga.
+    umaAprovacao: 10000,   // até este valor, só marketing. Acima, marketing e financeiro.
+    orcamentoMes: null,    // ex.: 20000. Se passar, exige as duas aprovações.
+  },
+  // Horas úteis, de segunda a sexta, das 9h às 18h.
+  prazos: { umaAprovacao: 2, duasAprovacoes: 8 },
+
+  // Tarifa da Meta por mensagem entregue, Brasil, desde 01/10/2026. Igual com ou sem imagem.
+  tarifas: { marketing: 0.3217, utilidade: 0.035, autenticacao: 0.035 },
+  // O que a sua plataforma de envio cobra por mensagem ALÉM da Meta.
+  taxaPlataforma: { semImagem: 0, comImagem: 0.20 },
+  impostos: 0,             // % sobre o total
+  entregaEsperada: 90,     // %
+};
+if (typeof module !== 'undefined') module.exports = CONFIG;
+</script>
+<script>
+// Regras de custo e alçada, usadas pela página e pela automação.
+const CALC = {
+  TIPOS: { marketing: 'Marketing', utilidade: 'Utilidade', autenticacao: 'Autenticação' },
+  FORMATOS: { semImagem: 'Sem imagem', comImagem: 'Com imagem' },
+  PAPEIS: { marketing: 'Gestor de marketing', financeiro: 'Financeiro' },
+  custo(c, p) {
+    const unitario = (c.tarifas[p.tipo] + c.taxaPlataforma[p.formato]) * (1 + c.impostos / 100);
+    const maximo = p.contatos * unitario;
+    return { unitario, maximo, esperado: maximo * c.entregaEsperada / 100 };
+  },
+  // Papéis que precisam aprovar. Lista vazia = liberação automática.
+  alcada(c, maximo, usadoNoMes = 0) {
+    const l = c.limites;
+    if (l.orcamentoMes && usadoNoMes + maximo > l.orcamentoMes) return { papeis: ['marketing', 'financeiro'], motivo: 'Passa do orçamento do mês' };
+    if (maximo <= l.automatico) return { papeis: [], motivo: '' };
+    if (maximo <= l.umaAprovacao) return { papeis: ['marketing'], motivo: '' };
+    return { papeis: ['marketing', 'financeiro'], motivo: '' };
+  },
+  prazo(c, papeis, inicio = new Date()) {
+    if (!papeis.length) return null;
+    const d = new Date(inicio);
+    let min = 60 * (papeis.length > 1 ? c.prazos.duasAprovacoes : c.prazos.umaAprovacao);
+    for (let i = 0; i < 60000 && min > 0; i++) {
+      if (d.getDay() % 6 && d.getHours() >= 9 && d.getHours() < 18) min--;
+      d.setMinutes(d.getMinutes() + 1);
+    }
+    return d;
+  },
+  brl: n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+  num: n => n.toLocaleString('pt-BR'),
+  data: d => new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+};
+if (typeof module !== 'undefined') module.exports = CALC;
+</script>
+<script>
+{
+  const $ = i => document.getElementById(i), C = CONFIG, K = CALC;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const br4 = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 4 }), inteiro = s => Number(String(s).replace(/\D/g, '')) || 0;
+  const reais = n => 'R$ ' + n.toLocaleString('pt-BR');
+  const CAMPOS = ['qty', 'cat', 'fmt', 'name', 'when', 'area', 'outro', 'base', 'tpl', 'msg', 'goal'], CHAVE = 'disparo-rascunho';
+  const pages = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] + '/' + (location.pathname.split('/')[1] || location.hostname) : '';
+  const repo = C.repo || pages, repoOk = /^[\w.-]+\/[\w.-]+$/.test(repo);
+
+  document.title = $('titulo').textContent = C.titulo;
+  for (const [id, l] of [['logo-e', C.logoEsquerda], ['logo-d', C.logoDireita]]) if (l?.arquivo) { $(id).src = l.arquivo; $(id).alt = l.nome; } else $(id).style.visibility = 'hidden';
+  $('q-area').innerHTML = ['<option value="">Selecione</option>', ...C.areas.map(a => `<option>${esc(a)}</option>`), '<option>Outros</option>'].join('');
+  $('c-orc').hidden = !C.limites.orcamentoMes;
+  if (repoOk) $('l-ped').href = `https://github.com/${repo}/issues?q=${encodeURIComponent('is:issue label:disparo')}`; else $('l-ped').hidden = true;
+  const falta = !repoOk ? 'Informe o repositório no bloco CONFIG para abrir pedidos. A simulação já funciona.' : Object.keys(K.PAPEIS).some(p => !C.aprovadores[p].length) ? 'Há papéis sem aprovador cadastrado no bloco CONFIG.' : '';
+  $('aviso').textContent = falta; $('aviso').hidden = !falta;
+
+  function simular() {
+    $('w-outro').hidden = $('q-area').value !== 'Outros';
+    const p = { contatos: inteiro($('q-qty').value), tipo: $('q-cat').value, formato: $('q-fmt').value }, foco = document.activeElement?.dataset?.f;
+    const op = Object.keys(K.FORMATOS).map(f => ({ f, ...K.custo(C, { ...p, formato: f }) })), k = op.find(x => x.f === p.formato);
+    $('c-fmt').innerHTML = op.map(x => `<button type="button" data-f="${x.f}" aria-pressed="${x.f === p.formato}"><b>${K.FORMATOS[x.f]}</b><span>${x.f === p.formato ? 'Escolhido' : ''}</span><span class="v">${K.brl(x.esperado)}</span><span class="m">Máximo ${K.brl(x.maximo)}</span></button>`).join('');
+    if (foco) $('c-fmt').querySelector(`[data-f="${foco}"]`)?.focus();
+    const dif = op[1].esperado - op[0].esperado;
+    $('c-dif').textContent = Math.abs(dif) < .005 ? 'Os dois formatos custam o mesmo.' : `Com imagem sai ${K.brl(Math.abs(dif))} mais ${dif > 0 ? 'caro' : 'barato'}.`;
+    $('c-dl').innerHTML = [['Contatos', K.num(p.contatos)], ['Tarifa Meta, ' + K.TIPOS[p.tipo].toLowerCase(), br4(C.tarifas[p.tipo])], ['Taxa da plataforma', br4(C.taxaPlataforma[p.formato])], ...(C.impostos ? [['Impostos', C.impostos + '%']] : []), ['Entrega esperada', C.entregaEsperada + '%']].map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+    const { papeis } = K.alcada(C, k.maximo), prazo = K.prazo(C, papeis);
+    $('c-quem').textContent = ['Liberação automática', 'Aprova: gestor de marketing', 'Aprovam: marketing e financeiro'][papeis.length];
+    $('c-prazo').textContent = prazo ? `Decisão até ${K.data(prazo)}.` + ($('q-when').value && new Date($('q-when').value) < prazo ? ' O envio está marcado antes desse prazo.' : '') : 'Vale assim que o GitHub conferir o pedido.';
+  }
+  const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(Object.fromEntries(CAMPOS.map(c => [c, $('q-' + c).value])))); } catch {} };
+  const limpar = () => { $('f').reset(); $('q-qty').value = '10.000'; $('f-e').textContent = ''; simular(); guardar(); };
+
+  $('pre').innerHTML = [1000, 5000, 10000, 50000].map(n => `<button type="button" data-n="${n}">${K.num(n)}</button>`).join('');
+  $('pre').onclick = e => { if (e.target.dataset.n) { $('q-qty').value = K.num(+e.target.dataset.n); simular(); guardar(); } };
+  $('c-fmt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { $('q-fmt').value = b.dataset.f; simular(); guardar(); } };
+  $('f-x').onclick = limpar;
+  $('f').addEventListener('input', e => { if (e.target.id === 'q-qty') { const n = inteiro(e.target.value); e.target.value = n ? K.num(n) : ''; } simular(); guardar(); });
+  $('f').onsubmit = e => {
+    e.preventDefault();
+    const v = c => $('q-' + c).value.trim(), erro = (t, id) => { $('f-e').textContent = t; $(id)?.focus(); };
+    const vazio = [['qty', 'a quantidade'], ['name', 'o nome da campanha'], ['when', 'a data de envio'], ['area', 'a área'], ...(v('area') === 'Outros' ? [['outro', 'qual é a área']] : []), ['base', 'o público'], ['tpl', 'o template'], ['msg', 'o texto da mensagem']].find(x => !v(x[0]));
+    if (vazio) return erro(`Preencha ${vazio[1]}.`, 'q-' + vazio[0]);
+    if (new Date(v('when')) < new Date()) return erro('A data de envio já passou.', 'q-when');
+    const k = ['k1', 'k2', 'k3', 'k4'].find(k => !$(k).checked); if (k) return erro('Marque todos os itens da conferência.', k);
+    if (!repoOk) return erro('Informe o repositório no bloco CONFIG antes de abrir pedidos.');
+    const dados = { campanha: v('name'), area: v('area') === 'Outros' ? 'Outros: ' + v('outro') : v('area'), contatos: inteiro(v('qty')), tipo: v('cat'), formato: v('fmt'), envio: v('when').slice(0, 16), publico: v('base'), template: v('tpl'), mensagem: v('msg'), resultado: v('goal'), conferencia: true };
+    const corpo = '<!-- disparo-whatsapp -->\nClique em **Create** para enviar. A automação calcula o custo e avisa quem aprova.\n\n```json\n' + JSON.stringify(dados, null, 2).replace(/`/g, '\\u0060') + '\n```';
+    const url = `https://github.com/${repo}/issues/new?title=${encodeURIComponent('[Disparo] ' + dados.campanha)}&body=${encodeURIComponent(corpo)}`;
+    if (url.length > 7500) return erro('O texto ficou longo demais para abrir pelo link. Encurte a mensagem.', 'q-msg');
+    $('f-e').textContent = 'Pedido aberto em outra aba. Termine clicando em Create no GitHub.';
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.click();
+  };
+
+  const l = C.limites;
+  $('faixas').innerHTML = [l.automatico > 0 && ['Até ' + reais(l.automatico), 'Liberação automática', 'Sem espera, com a conferência marcada.'], ['Até ' + reais(l.umaAprovacao), 'Uma aprovação', `Gestor de marketing, em até ${C.prazos.umaAprovacao} h.`], ['Acima de ' + reais(l.umaAprovacao), 'Duas aprovações', `Marketing e financeiro em paralelo, em até ${C.prazos.duasAprovacoes} h.`]].filter(Boolean).map(x => `<div><p>${x[0]}</p><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+  $('apr').innerHTML = Object.keys(K.PAPEIS).map(p => `<div><h3 style="margin-bottom:10px">${K.PAPEIS[p]}</h3>${C.aprovadores[p].map(u => `<p class="apr">${esc(u)}</p>`).join('') || '<p class="apr">Ninguém cadastrado</p>'}</div>`).join('');
+  $('tar').innerHTML = [...Object.keys(K.TIPOS).map(t => ['Meta, ' + K.TIPOS[t].toLowerCase(), br4(C.tarifas[t])]), ...Object.keys(K.FORMATOS).map(f => ['Plataforma, ' + K.FORMATOS[f].toLowerCase(), br4(C.taxaPlataforma[f])]), ['Impostos', C.impostos + '%'], ['Entrega esperada', C.entregaEsperada + '%'], ['Orçamento do mês', l.orcamentoMes ? K.brl(l.orcamentoMes) : 'Não definido']].map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+
+  const rota = () => { const h = location.hash === '#regras' ? 'regras' : 'pedir'; for (const v of ['pedir', 'regras']) $('v-' + v).hidden = v !== h; document.querySelectorAll('nav a[href^="#"]').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };
+  addEventListener('hashchange', () => { rota(); scrollTo(0, 0); });
+  limparOuRestaurar(); rota();
+  function limparOuRestaurar() { let r; try { r = JSON.parse(localStorage.getItem(CHAVE)); } catch {} if (!r) return limpar(); for (const c of CAMPOS) if (r[c] != null) $('q-' + c).value = r[c]; for (const c of ['cat', 'fmt']) if (!$('q-' + c).value) $('q-' + c).selectedIndex = 0; simular(); }
+}
+</script>
+</body></html>
