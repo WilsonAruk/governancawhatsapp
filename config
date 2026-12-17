@@ -1,0 +1,41 @@
+/ ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR. Use ponto nos decimais: 0.3217
+const CONFIG = {
+  // Repositório onde os pedidos serão abertos, no formato 'usuario/repositorio'.
+  // Se a página estiver no GitHub Pages deste mesmo repositório, pode deixar vazio.
+  repo: '',
+
+  titulo: 'Governança | Autorização de disparos WhatsApp',
+  logoEsquerda: { arquivo: 'assets/logo-esquerda.jpg', nome: 'MapXs' },
+  logoDireita: { arquivo: 'assets/logo-direita.png', nome: 'Carrera' },
+
+  // "Outros" sempre aparece no fim da lista e pede para especificar.
+  areas: ['Acessórios', 'Peças', 'Pós-venda'],
+
+  // Usuários do GitHub, sem @. Cadastre pelo menos dois em cada papel.
+  aprovadores: {
+    marketing: [],
+    financeiro: [],
+  },
+  // Quem pode abrir pedidos. Vazio = qualquer pessoa com acesso ao repositório privado.
+  solicitantes: [],
+  // Quem, além do solicitante e dos aprovadores, pode registrar o envio.
+  operacao: [],
+  // true só para testar sozinho.
+  aprovarProprioPedido: false,
+
+  limites: {
+    automatico: 1000,      // até este custo máximo (R$), libera sem aprovação. 0 desliga.
+    umaAprovacao: 10000,   // até este valor, só marketing. Acima, marketing e financeiro.
+    orcamentoMes: null,    // ex.: 20000. Se passar, exige as duas aprovações.
+  },
+  // Horas úteis, de segunda a sexta, das 9h às 18h.
+  prazos: { umaAprovacao: 2, duasAprovacoes: 8 },
+
+  // Tarifa da Meta por mensagem entregue, Brasil, desde 01/10/2026. Igual com ou sem imagem.
+  tarifas: { marketing: 0.3217, utilidade: 0.035, autenticacao: 0.035 },
+  // O que a sua plataforma de envio cobra por mensagem ALÉM da Meta.
+  taxaPlataforma: { semImagem: 0, comImagem: 0.20 },
+  impostos: 0,             // % sobre o total
+  entregaEsperada: 90,     // %
+};
+if (typeof module !== 'undefined') module.exports = CONFIG;
